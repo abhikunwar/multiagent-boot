@@ -463,3 +463,17 @@ def _reference_generate_all_data(
             break
 
     return customers, products, orders
+
+
+if __name__ == "__main__":
+    # Generate data and run validator
+    customers, products, orders = _reference_generate_all_data()
+    print(type(customers), len(customers))
+    print(customers[0:10])  # print first 10 customers as sample
+
+    print(type(products), len(products))
+    print(products[0:10])  # print first 10 products as sample
+    print(type(orders), len(orders))
+    print(orders[0:10])  # print first 10 orders as sample
+    validator = DataValidator(customers, products, orders)
+    validator.run_all()
